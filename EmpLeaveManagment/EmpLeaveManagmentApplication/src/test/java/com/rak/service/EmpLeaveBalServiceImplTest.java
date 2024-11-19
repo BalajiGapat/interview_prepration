@@ -102,7 +102,7 @@ public class EmpLeaveBalServiceImplTest
     	assertEquals(LeaveType.CASUAL_LEAVE.getLeaveDays(), empLeaveBal.getCasualLeaveBal());
         assertEquals(LeaveType.OTHER.getLeaveDays(), empLeaveBal.getOtherLeaveBal());
         assertEquals(LeaveType.SICK_LEAVE.getLeaveDays() + LeaveType.CASUAL_LEAVE.getLeaveDays() + LeaveType.OTHER.getLeaveDays(), empLeaveBal.getTotalLeaveBal());
-    
+ 
     }
     
     

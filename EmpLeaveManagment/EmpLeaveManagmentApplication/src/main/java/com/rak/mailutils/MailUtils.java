@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
 import com.rak.enums.LeaveType;
@@ -29,7 +30,7 @@ public class MailUtils
     @Value("${hr.email}")
     private String hrEmailId;
 	
-	
+	@Async
 	public void sendEmailToEmployee(String fromMailId, String toMailId, String empId, String companyMailId, String tempPassword) 
 	{
 		String body = "Dear Employee,\n\n"
@@ -59,7 +60,8 @@ public class MailUtils
 	    System.out.println("Email sent successfully...!!!");
 	}
 	
-	
+
+	@Async
 	public void sendLeaveNotificationToManager(String fromMailId, String employeeFullName, LeaveType leaveType, String managerEmail, LocalDate startDate, LocalDate lastDate, String reason) 
 	{
         // Construct email message
@@ -82,11 +84,13 @@ public class MailUtils
         
         // Send email
         javaMailSender.send(message);
-        			
-     System.out.println("notification mail sent successfully to Manager and HR...!!!");
+        log.info("notification mail sent successfully to Manager...!!!");
+     	System.out.println("notification mail sent successfully to Manager...!!!");
     
 	}
 	
+
+	@Async
 	public void sendLeaveNotificationToHr(String fromMailId, String employeeFullName, LeaveType leaveType, String hrEmail, LocalDate startDate, LocalDate lastDate, String reason) 
 	{
         // Construct email message
@@ -109,10 +113,12 @@ public class MailUtils
         
         // Send email
         javaMailSender.send(message);
-        System.out.println("notification mail sent successfully to Manager and HR...!!!");
+        log.info("notification mail sent successfully to HR...!!!");
+        System.out.println("notification mail sent successfully to HR...!!!");
     }
 	
-	
+
+	@Async
 	public void sendTempPasswordToEmployee(String toMailId, String empId, String tempPassword) 
 	{
         // Create the email body

@@ -56,7 +56,6 @@ public class Employee
     
     private Long mobile;
 
-
     @JsonIgnore
     private String password; // temporary password given by admin
     
@@ -85,7 +84,6 @@ public class Employee
 	)
     @Builder.Default
     private Set<Role> roles=new HashSet<>();
-	
 	
 	
 	// Add a helper method to add a LeaveRequest

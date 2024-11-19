@@ -21,6 +21,7 @@ import com.rak.security.jwt.JwtUtils;
 import com.rak.security.user.SecurityUser;
 import com.rak.service.EmployeeService;
 
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
@@ -34,6 +35,7 @@ public class AuthController
 	
 	private final EmployeeService employeeService;
 	
+	@Operation(summary = "Get employee by ID", description = "Retrieve details of an employee based on their ID")
 	@PostMapping("/login") // http://localhost:8080/auth/login
 	public ResponseEntity<JwtResponse> UserLogin(@RequestBody @Valid LoginRequest loginRequest)
 	{

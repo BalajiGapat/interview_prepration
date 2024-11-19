@@ -1,20 +1,21 @@
 package com.rak;
 
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
-import com.rak.requestdto.RegistrationRequest;
 import com.rak.service.EmployeeService;
 
+import io.swagger.v3.oas.annotations.OpenAPIDefinition;
+import io.swagger.v3.oas.annotations.info.Info;
 import lombok.RequiredArgsConstructor;
-import springfox.documentation.oas.annotations.EnableOpenApi;
 
 @SpringBootApplication
 @RequiredArgsConstructor
 @EnableScheduling
-// @EnableOpenApi
+@EnableAsync // Enables asynchronous processing
+@OpenAPIDefinition(info = @Info(title = "LMS APIs", version = "1.1.1", description = "Leave Managment App"))
 public class EmpLeaveManagmentApplication // implements CommandLineRunner
 {
 	private final EmployeeService employeeService;
@@ -33,5 +34,6 @@ public class EmpLeaveManagmentApplication // implements CommandLineRunner
 //		RegistrationRequest registrationRequest2=new RegistrationRequest("sachin", "bharate", "gapatbalaji1896@gmail.com");
 //		employeeService.registerEmployee(registrationRequest2);
 //	}
+	
 	
 }

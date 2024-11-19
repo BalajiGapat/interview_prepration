@@ -42,12 +42,13 @@ public class WebSecurityConfig
 	@Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception
 	{
+		// swagger url => http://localhost:8080/swagger-ui/index.html
 		log.info("Configuring security filter chain");
 		return http
 				.csrf(csrf->csrf.disable())
 				.exceptionHandling(exception->exception.authenticationEntryPoint(jwtAuthenticationEntryPoint))
 				.sessionManagement(session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-				.authorizeHttpRequests(auth->auth.requestMatchers("/auth/**").permitAll().requestMatchers("/emps/**", "/admin/**", "/manager/**").authenticated())
+				.authorizeHttpRequests(auth->auth.requestMatchers("/auth/**", "/api/v1/auth/**", "/v2/api-docs", "/v3/api-docs", "/v3/api-docs/**", "/swagger-resources", "/swagger-resources/**", "/configuration/ui", "/configuration/security", "/swagger-ui/**", "/webjars/**", "/swagger-ui.html", "/api/auth/**", "/api/test/**").permitAll().requestMatchers("/emps/**", "/admin/**", "/manager/**").authenticated())
 				.authenticationProvider(authenticationProvider())
 				.addFilterBefore(jwtOnceperRequestFilter, UsernamePasswordAuthenticationFilter.class)
 				.cors(cors->cors.configurationSource(new CorsConfigurationSource() 
@@ -56,7 +57,7 @@ public class WebSecurityConfig
 						public CorsConfiguration getCorsConfiguration(HttpServletRequest request) 
 						{
 							CorsConfiguration cfg=new CorsConfiguration();
-							
+							//cfg.setAllowedOrigins(Collections.singletonList("*")); // Temporary for debugging
 							cfg.setAllowedOrigins(Arrays.asList("http://localhost:3000", "http://localhost:4000", "http://localhost:5000")); // Requests are allowed only from specific domains (localhost:3000, localhost:4000, localhost:5000).
 		                    //cfg.setAllowedMethods(Arrays.asList("GET", "POST","DELETE","PUT"));
 							cfg.setAllowedMethods(Collections.singletonList("*")); // allows all/any HTTP methods (e.g., GET, POST, PUT, DELETE, OPTIONS, etc.)

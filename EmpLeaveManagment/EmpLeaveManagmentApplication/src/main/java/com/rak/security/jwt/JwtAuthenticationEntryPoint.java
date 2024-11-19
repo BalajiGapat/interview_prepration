@@ -32,9 +32,9 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint
 		body.put("error", "Unauthorized");
 		body.put("message", authException.getMessage());
 		body.put("path", request.getServletPath());
-		
+
 		// Log the unauthorized access attempt
-        log.error("Unauthorized access attempt: {}", body);
+        log.error("Unauthorized access attempt:: {}", body);
 		
 		final ObjectMapper mapper=new ObjectMapper();
 		mapper.writeValue(response.getOutputStream(), body);
